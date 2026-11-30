@@ -11,7 +11,6 @@ namespace Hryvinskyi\RichSnippets\Model\Selection;
 
 use Hryvinskyi\RichSnippets\Model\ResourceModel\Snippet as SnippetResource;
 use Hryvinskyi\RichSnippets\Model\Snippet\Storage\SnippetRowMapper;
-use Magento\Framework\Cache\CacheConstants;
 use Magento\Framework\Cache\FrontendInterface;
 use Magento\Framework\ObjectManager\ResetAfterRequestInterface;
 use Magento\Framework\Serialize\SerializerInterface;
@@ -53,6 +52,13 @@ class CachedSelectionIndex implements
     private const KINDS = 'kinds';
     private const ROWS = 'rows';
     private const INDEX = 'index';
+
+    /**
+     * Cleaning mode that removes the entries carrying any of the given tags; the value every cache frontend of
+     * Magento 2.4 accepts, whichever class of the platform names it
+     */
+    private const CLEANING_MODE_MATCHING_ANY_TAG = 'matchingAnyTag';
+
     private const GENERATION_BYTES = 16;
 
     /**
@@ -104,7 +110,7 @@ class CachedSelectionIndex implements
             $this->advance($storeId);
         }
         $this->cache->clean(
-            CacheConstants::CLEANING_MODE_MATCHING_ANY_TAG,
+            self::CLEANING_MODE_MATCHING_ANY_TAG,
             array_map(static fn (int $storeId): string => self::PREFIX . $storeId, $storeIds)
         );
     }

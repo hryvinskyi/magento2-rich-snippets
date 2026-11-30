@@ -2,7 +2,7 @@
     "name": "hryvinskyi/magento2-rich-snippets",
     "description": "Rich snippets for Magento 2: JSON-LD blocks written as templates, placed by kind of page, condition and store view, with Google's requirements checked in the admin, a page test and a nightly catalog check",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "authors": [
         {
